@@ -48,6 +48,11 @@ header("location:user?page=dashboard");
 
 <div class="row g-0 justify-content-center">
 <div class="col-sm-8 col-xl-6">
+<?php if (!empty($db_connection_error)) { ?>
+<div class="alert alert-danger" role="alert">
+<strong>Database Connection Error:</strong> <?php echo htmlspecialchars($db_connection_error); ?>
+</div>
+<?php } ?>
 <?php require_once('const/check-reply.php'); ?>
 <form id="app_frm" method="POST" autocomplete="OFF" action="core/new_account">
 <div class="mb-2">

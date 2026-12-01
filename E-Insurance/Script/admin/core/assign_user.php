@@ -12,7 +12,7 @@ $staff = $_POST['staff'];
 $not = 'A staff was assigned on your ticket ('.$author.'-'.$id.'), he/she will keep in touch with you shortly.';
 
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass);
+$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $stmt = $conn->prepare("UPDATE tbl_tickets SET assigned_to = ?, status = '1' WHERE id = ?");

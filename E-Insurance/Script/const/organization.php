@@ -1,7 +1,8 @@
 <?php
+$db_connection_error = '';
 try
 {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass);
+$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $stmt = $conn->prepare("SELECT * FROM tbl_organization LIMIT 1");
@@ -32,5 +33,26 @@ date_default_timezone_set(WBTimezone);
 }
 }catch(PDOException $e)
 {
+$db_connection_error = $e->getMessage();
 }
+
+// Fallback constants so PHP 8+ never throws Fatal Error if DB is unreachable/unseeded
+if (!defined('WBName')) DEFINE('WBName', 'E-Insurance');
+if (!defined('WBEmail')) DEFINE('WBEmail', '');
+if (!defined('WBPhone')) DEFINE('WBPhone', '');
+if (!defined('WBPhoneAlt')) DEFINE('WBPhoneAlt', '');
+if (!defined('WBCity')) DEFINE('WBCity', '');
+if (!defined('WBStreet')) DEFINE('WBStreet', '');
+if (!defined('WBCountry')) DEFINE('WBCountry', '');
+if (!defined('WBCurrency')) DEFINE('WBCurrency', 'USD');
+if (!defined('WBTimezone')) DEFINE('WBTimezone', 'UTC');
+if (!defined('WBLogo')) DEFINE('WBLogo', 'logo_1693120817.png');
+if (!defined('WBIso')) DEFINE('WBIso', '');
+if (!defined('Sidebar')) DEFINE('Sidebar', 'sidebar-dark');
+if (!defined('Header')) DEFINE('Header', 'page-header-dark');
+if (!defined('Sidebar_Pos')) DEFINE('Sidebar_Pos', 'sidebar-l');
+if (!defined('Sidebar_Min')) DEFINE('Sidebar_Min', '');
+if (!defined('MainContent')) DEFINE('MainContent', 'main-content-narrowed');
+if (!defined('PageHeader')) DEFINE('PageHeader', 'page-header-fixed');
+if (!defined('Theme')) DEFINE('Theme', 'xwork.min-5.7.css');
 ?>

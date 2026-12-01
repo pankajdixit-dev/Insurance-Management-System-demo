@@ -45,7 +45,7 @@ Insurance Sub-Categories
 
 <?php
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass);
+$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $stmt = $conn->prepare("SELECT * FROM tbl_insuarance_sub_category LEFT JOIN tbl_insuarance_category ON tbl_insuarance_sub_category.category = tbl_insuarance_category.id ORDER BY tbl_insuarance_sub_category.name");

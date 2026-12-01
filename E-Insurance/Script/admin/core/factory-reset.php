@@ -15,7 +15,7 @@ $body_content = "main-content-narrowed";
 $theme = "xdream.min-5.7.css";
 
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass);
+$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $stmt = $conn->prepare("UPDATE tbl_organization SET side_bar = ?, header = ?, sidebar_pos = ?, sidebar_min = ?, main_content = ?, page_header = ?, color_theme = ?");

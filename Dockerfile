@@ -5,6 +5,7 @@ RUN a2enmod rewrite
 
 # Install system dependencies and PHP extensions (PDO MySQL, MySQLi, GD for TCPDF, Zip for SimpleXLSX)
 RUN apt-get update && apt-get install -y \
+    ca-certificates \
     libzip-dev \
     libpng-dev \
     libjpeg-dev \

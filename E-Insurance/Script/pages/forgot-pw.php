@@ -46,6 +46,11 @@ header("location:user?page=dashboard");
 </a>
 <p class="text-uppercase fw-bold fs-sm text-muted">Insurance Management System</p>
 </div>
+<?php if (!empty($db_connection_error)) { ?>
+<div class="alert alert-danger" role="alert">
+<strong>Database Connection Error:</strong> <?php echo htmlspecialchars($db_connection_error); ?>
+</div>
+<?php } ?>
 <?php require_once('const/check-reply.php'); ?>
 <form id="app_frm" method="POST" autocomplete="OFF" action="core/reset-pw">
 <div class="mb-4">
