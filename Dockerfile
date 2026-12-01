@@ -1,0 +1,39 @@
+FROM php:8.1-apache
+
+# Enable Apache mod_rewrite for .htaccess extensionless URLs
+RUN a2enmod rewrite
+
+# Install system dependencies and PHP extensions (PDO MySQL, MySQLi, GD for TCPDF, Zip for SimpleXLSX)
+RUN apt-get update && apt-get install -y \
+    libzip-dev \
+    libpng-dev \
+    libjpeg-dev \
+    libfreetype6-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install pdo pdo_mysql mysqli zip gd \
+    && rm -rf /var/lib/apt/lists/*
+
+# Configure PHP for production & TCPDF/output buffering compatibility
+RUN { \
+    echo "output_buffering = On"; \
+    echo "display_errors = Off"; \
+    echo "log_errors = On"; \
+    echo "error_reporting = E_ALL & ~E_DEPRECATED & ~E_NOTICE"; \
+    echo "upload_max_filesize = 10M"; \
+    echo "post_max_size = 12M"; \
+} > /usr/local/etc/php/conf.d/app.ini
+
+# Allow .htaccess overrides in Apache
+RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+
+# Copy application files into Apache web root
+COPY E-Insurance/Script/ /var/www/html/
+
+# Ensure logo upload directory is writable by Apache
+RUN mkdir -p /var/www/html/assets/media/logo \
+    && chown -R www-data:www-data /var/www/html/assets/media/logo
+
+EXPOSE 80
+
+# Bind Apache to Render's dynamic $PORT (defaults to 80 locally)
+CMD ["sh", "-c", "PORT=${PORT:-80}; sed -i \"s/Listen 80/Listen ${PORT}/g\" /etc/apache2/ports.conf && sed -i \"s/:80/:${PORT}/g\" /etc/apache2/sites-available/000-default.conf && apache2-foreground"]
