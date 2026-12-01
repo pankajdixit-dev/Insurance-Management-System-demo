@@ -1,7 +1,7 @@
 FROM php:8.1-apache
 
-# Enable Apache mod_rewrite for .htaccess extensionless URLs
-RUN a2enmod rewrite
+# Enable Apache mod_rewrite and mod_headers for .htaccess and Render proxy redirects
+RUN a2enmod rewrite headers
 
 # Install system dependencies and PHP extensions (PDO MySQL, MySQLi, GD for TCPDF, Zip for SimpleXLSX)
 RUN apt-get update && apt-get install -y \
@@ -24,8 +24,9 @@ RUN { \
     echo "post_max_size = 12M"; \
 } > /usr/local/etc/php/conf.d/app.ini
 
-# Allow .htaccess overrides in Apache
-RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+# Allow .htaccess overrides in Apache and strip internal proxy port from Location headers on HTTPS
+RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
+    && printf '\n<IfModule mod_headers.c>\n    Header always edit Location "^http://([^:/]+):[0-9]+/(.*)$" "https://$1/$2" "expr=%%{HTTP:X-Forwarded-Proto} == '\''https'\''"\n</IfModule>\n' >> /etc/apache2/apache2.conf
 
 # Copy application files into Apache web root and Database.sql for auto-initialization
 COPY E-Insurance/Script/ /var/www/html/

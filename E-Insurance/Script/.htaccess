@@ -1,6 +1,10 @@
 RewriteEngine on
 # directory browsing
 Options -Indexes
+DirectorySlash Off
+
+RewriteRule ^(admin|staff|user)/?$ $1/index.php [NC,L,QSA]
+
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}\.php -f
 RewriteRule ^(.*)$ $1.php [NC,L]
