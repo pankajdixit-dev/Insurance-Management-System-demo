@@ -4,5 +4,4 @@ run_project.bat
 *.log
 *.md
 E-Insurance/Documentation
-E-Insurance/MySQL
 E-Insurance/Script/router.php

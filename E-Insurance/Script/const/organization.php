@@ -5,9 +5,26 @@ try
 $conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-$stmt = $conn->prepare("SELECT * FROM tbl_organization LIMIT 1");
-$stmt->execute();
-$result = $stmt->fetchAll();
+try {
+    $stmt = $conn->prepare("SELECT * FROM tbl_organization LIMIT 1");
+    $stmt->execute();
+    $result = $stmt->fetchAll();
+} catch (PDOException $tableEx) {
+    // If database is empty (table missing: SQLSTATE 42S02 / 1146), auto-import Database.sql once
+    if ($tableEx->getCode() === '42S02' || strpos($tableEx->getMessage(), '1146') !== false) {
+        require_once(__DIR__ . '/auto_install.php');
+        if (auto_import_database_schema($conn)) {
+            $stmt = $conn->prepare("SELECT * FROM tbl_organization LIMIT 1");
+            $stmt->execute();
+            $result = $stmt->fetchAll();
+        } else {
+            throw $tableEx;
+        }
+    } else {
+        throw $tableEx;
+    }
+}
+
 foreach($result as $row)
 {
 DEFINE('WBName', $row[0]);

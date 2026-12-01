@@ -27,8 +27,9 @@ RUN { \
 # Allow .htaccess overrides in Apache
 RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
 
-# Copy application files into Apache web root
+# Copy application files into Apache web root and Database.sql for auto-initialization
 COPY E-Insurance/Script/ /var/www/html/
+COPY E-Insurance/MySQL/Database.sql /var/www/Database.sql
 
 # Ensure logo upload directory is writable by Apache
 RUN mkdir -p /var/www/html/assets/media/logo \
