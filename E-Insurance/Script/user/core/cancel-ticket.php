@@ -7,8 +7,7 @@ if ($res == 1 && $level == 2) {
 if (isset($_GET['id'])) {
 $ticket_id = $_GET['id'];;
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 $stmt = $conn->prepare("DELETE FROM tbl_tickets WHERE id = ? AND member_id = ? AND status = '0'");
 $stmt->execute([$ticket_id, $account_id]);

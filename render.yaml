@@ -5,13 +5,9 @@ services:
     plan: free
     autoDeploy: true
     envVars:
-      - key: DB_HOST
+      - key: CF_API_TOKEN
         sync: false
-      - key: DB_PORT
-        value: "3306"
-      - key: DB_NAME
-        value: "E-Insurance"
-      - key: DB_USER
+      - key: CF_ACCOUNT_ID
         sync: false
-      - key: DB_PASS
+      - key: CF_D1_DATABASE_ID
         sync: false

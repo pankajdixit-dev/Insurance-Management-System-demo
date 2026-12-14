@@ -12,8 +12,7 @@ $description = $_POST['description'];
 $open_date = date('Y-m-d');
 
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 $stmt = $conn->prepare("INSERT INTO tbl_tickets (member_id, category, subject, ticket_description, open_date) VALUES (?,?,?,?,?)");
 $stmt->execute([$account_id, $category, $subject, $description, $open_date]);

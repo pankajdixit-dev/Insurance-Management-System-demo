@@ -86,11 +86,11 @@ function split_sql_statements($sql) {
     return $statements;
 }
 
-function auto_import_database_schema(PDO $conn) {
-    $candidates = [
-        '/var/www/Database.sql',
-        dirname(__DIR__, 2) . '/MySQL/Database.sql',
-    ];
+function auto_import_database_schema($conn) {
+    $isD1 = (class_exists('D1PDO') && $conn instanceof D1PDO);
+    $candidates = $isD1
+        ? ['/var/www/Database.sqlite.sql', dirname(__DIR__, 2) . '/MySQL/Database.sqlite.sql']
+        : ['/var/www/Database.sql', dirname(__DIR__, 2) . '/MySQL/Database.sql'];
     $sqlPath = null;
     foreach ($candidates as $path) {
         if (is_file($path)) {

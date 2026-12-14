@@ -3,8 +3,7 @@ if (isset($_GET['id'])) {
 $ticket = $_GET['id'];
 
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 $stmt = $conn->prepare("SELECT * FROM tbl_tickets LEFT JOIN tbl_ticket_categories ON tbl_tickets.category = tbl_ticket_categories.id LEFT JOIN tbl_users ON tbl_tickets.member_id = tbl_users.id WHERE tbl_tickets.assigned_to = ? AND tbl_tickets.id = ? ORDER BY tbl_tickets.id");
 $stmt->execute([$account_id, $ticket]);
@@ -99,8 +98,7 @@ exit;
 Dashmix.onLoad(function(){
 <?php
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 $stmt = $conn->prepare("SELECT * FROM tbl_tickets_replies WHERE ticket = ? ORDER BY id ASC");
 $stmt->execute([$ticket]);
@@ -138,8 +136,7 @@ echo "Connection failed: " . $e->getMessage();
 </script>
 <?php
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 $stmt = $conn->prepare("UPDATE tbl_notifications SET status = '1' WHERE ticket = ? AND user = ?");
 $stmt->execute([$ticket, $account_id]);

@@ -52,8 +52,7 @@ Insurance Sub-Categories
 
 <?php
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 $stmt = $conn->prepare("SELECT * FROM tbl_insuarance_sub_category LEFT JOIN tbl_insuarance_category ON tbl_insuarance_sub_category.category = tbl_insuarance_category.id ORDER BY tbl_insuarance_sub_category.name");
 $stmt->execute();
@@ -126,8 +125,7 @@ echo "Connection failed: " . $e->getMessage();
 <option selected disabled value="">Choose</option>
 <?php
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 
 $stmt = $conn->prepare("SELECT * FROM tbl_insuarance_category ORDER BY name");
@@ -194,8 +192,7 @@ echo "Connection failed: " . $e->getMessage();
 <option selected disabled value="">Choose</option>
 <?php
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 
 $stmt = $conn->prepare("SELECT * FROM tbl_insuarance_category ORDER BY name");
@@ -271,8 +268,7 @@ Download excel template from <a download href="templates/import_sub_categories.x
 <option selected disabled value="">Choose</option>
 <?php
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 
 $stmt = $conn->prepare("SELECT * FROM tbl_insuarance_category ORDER BY name");

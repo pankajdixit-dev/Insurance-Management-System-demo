@@ -1,6 +1,6 @@
 # E-Insurance Management System
 
-A PHP + MySQL Insurance Management System with Admin, Staff, and Customer portals.
+A PHP Insurance Management System with Admin, Staff, and Customer portals supporting **Cloudflare D1** (for Render cloud deployment) and **MySQL** (for local XAMPP).
 
 ## Local Setup (Windows / XAMPP)
 
@@ -16,17 +16,15 @@ A PHP + MySQL Insurance Management System with Admin, Staff, and Customer portal
 - **Username:** `admin`
 - **Password:** `admin123`
 
-## Deploying to Render (Docker + External MySQL)
+## Deploying to Render with Cloudflare D1
 
-This repository includes `Dockerfile`, `.dockerignore`, and `render.yaml` configured for Render.
+This repository includes `Dockerfile`, `.dockerignore`, `render.yaml`, and a Cloudflare D1 adapter (`E-Insurance/Script/db/d1.php`).
 
-1. Create a MySQL database on any cloud MySQL provider (e.g., Aiven, TiDB Cloud, or Railway) and import `E-Insurance/MySQL/Database.sql`.
+1. Create a Cloudflare D1 database and import `E-Insurance/MySQL/Database.sqlite.sql` (or let the app auto-import on first visit).
 2. Push this repository to GitHub.
-3. On [Render](https://dashboard.render.com), create a **New Web Service** (or **New Blueprint**) connected to your repo (`Runtime: Docker`).
-4. Set the following Environment Variables in Render:
-   - `DB_HOST`
-   - `DB_PORT` (e.g. `3306` or your provider's port)
-   - `DB_NAME` (e.g. `E-Insurance`)
-   - `DB_USER`
-   - `DB_PASS`
-5. Deploy and access your live Render URL.
+3. On [Render](https://dashboard.render.com), create/open your **Web Service** (`Runtime: Docker`).
+4. Set these Environment Variables in Render:
+   - `CF_API_TOKEN`
+   - `CF_ACCOUNT_ID`
+   - `CF_D1_DATABASE_ID`
+5. Deploy and log in with `admin` / `admin123`.

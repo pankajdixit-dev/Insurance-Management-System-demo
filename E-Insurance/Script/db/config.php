@@ -1,9 +1,33 @@
 <?php
-DEFINE('DBHost', getenv('DB_HOST') !== false && getenv('DB_HOST') !== '' ? getenv('DB_HOST') : '127.0.0.1');
-DEFINE('DBPort', getenv('DB_PORT') !== false && getenv('DB_PORT') !== '' ? getenv('DB_PORT') : '3306');
-DEFINE('DBUser', getenv('DB_USER') !== false && getenv('DB_USER') !== '' ? getenv('DB_USER') : 'root');
-DEFINE('DBPass', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
-DEFINE('DBName', getenv('DB_NAME') !== false && getenv('DB_NAME') !== '' ? getenv('DB_NAME') : 'E-Insurance');
+if (!function_exists('app_env')) {
+    function app_env($key, $default = '') {
+        $val = getenv($key);
+        if ($val !== false && $val !== '') {
+            return $val;
+        }
+        if (isset($_ENV[$key]) && $_ENV[$key] !== '') {
+            return $_ENV[$key];
+        }
+        if (isset($_SERVER[$key]) && $_SERVER[$key] !== '') {
+            return $_SERVER[$key];
+        }
+        return $default;
+    }
+}
+
+DEFINE('CF_API_TOKEN', app_env('CF_API_TOKEN', ''));
+DEFINE('CF_ACCOUNT_ID', app_env('CF_ACCOUNT_ID', ''));
+DEFINE('CF_D1_DATABASE_ID', app_env('CF_D1_DATABASE_ID', ''));
+
+DEFINE('DBHost', app_env('DB_HOST', '127.0.0.1'));
+DEFINE('DBPort', app_env('DB_PORT', '3306'));
+DEFINE('DBUser', app_env('DB_USER', 'root'));
+$dbPass = getenv('DB_PASS');
+if ($dbPass === false) {
+    $dbPass = isset($_ENV['DB_PASS']) ? $_ENV['DB_PASS'] : (isset($_SERVER['DB_PASS']) ? $_SERVER['DB_PASS'] : '');
+}
+DEFINE('DBPass', $dbPass);
+DEFINE('DBName', app_env('DB_NAME', 'E-Insurance'));
 DEFINE('DBCharset', 'utf8mb4');
 DEFINE('DBCollation', 'utf8_general_ci');
 DEFINE('DBPrefix', '');
@@ -36,6 +60,23 @@ if (!function_exists('get_pdo_options')) {
         }
 
         return $options;
+    }
+}
+
+if (!function_exists('db_connect')) {
+    function db_connect() {
+        if (CF_API_TOKEN !== '' && CF_ACCOUNT_ID !== '' && CF_D1_DATABASE_ID !== '') {
+            require_once __DIR__ . '/d1.php';
+            return new D1PDO(CF_ACCOUNT_ID, CF_D1_DATABASE_ID, CF_API_TOKEN);
+        }
+        $conn = new PDO(
+            'mysql:host=' . DBHost . ';port=' . DBPort . ';dbname=' . DBName . ';charset=' . DBCharset . ';collation=' . DBCollation . ';prefix=' . DBPrefix,
+            DBUser,
+            DBPass,
+            get_pdo_options()
+        );
+        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        return $conn;
     }
 }
 ?>

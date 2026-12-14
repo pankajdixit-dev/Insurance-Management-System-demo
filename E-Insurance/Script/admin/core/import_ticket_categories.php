@@ -11,8 +11,7 @@ $file = $_FILES['file']['tmp_name'];
 $st_rec = 0;
 
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 if ( $xlsx = SimpleXLSX::parse($file) ) {
 foreach( $xlsx->rows() as $r ) {

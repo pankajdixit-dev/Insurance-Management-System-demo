@@ -14,8 +14,7 @@ $ipSource = !empty($_SERVER['HTTP_X_FORWARDED_FOR'])
 $current_ip = ($ipSource === '::1') ? '127.0.0.1' : $ipSource;
 
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 
 $stmt = $conn->prepare("SELECT * FROM tbl_login_sessions LEFT JOIN tbl_users ON tbl_users.id = tbl_login_sessions.account  WHERE tbl_login_sessions.sess_id = ? ");

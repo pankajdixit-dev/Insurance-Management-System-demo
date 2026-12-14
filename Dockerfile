@@ -28,9 +28,10 @@ RUN { \
 RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
     && printf '\n<IfModule mod_headers.c>\n    Header always edit Location "^http://([^:/]+):[0-9]+/(.*)$" "https://$1/$2" "expr=%%{HTTP:X-Forwarded-Proto} == '\''https'\''"\n</IfModule>\n' >> /etc/apache2/apache2.conf
 
-# Copy application files into Apache web root and Database.sql for auto-initialization
+# Copy application files into Apache web root and Database SQL files for auto-initialization
 COPY E-Insurance/Script/ /var/www/html/
 COPY E-Insurance/MySQL/Database.sql /var/www/Database.sql
+COPY E-Insurance/MySQL/Database.sqlite.sql /var/www/Database.sqlite.sql
 
 # Ensure logo upload directory is writable by Apache
 RUN mkdir -p /var/www/html/assets/media/logo \

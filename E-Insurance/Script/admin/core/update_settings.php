@@ -18,8 +18,7 @@ $timezone = $_POST['timezone'];
 if($_FILES['logo']['name'] == "")  {
 
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 $stmt = $conn->prepare("UPDATE tbl_organization SET name = ?, email = ?, phone = ?, phone_alt = ?, city = ?, street = ?, country = ?, currency = ?, timezone = ?");
 $stmt->execute([$org, $email, $phone, $phone2, $city, $street, $country, $currency, $timezone]);
@@ -49,8 +48,7 @@ if (move_uploaded_file($_FILES["logo"]["tmp_name"], $destn_upload)) {
 unlink('../../assets/media/logo/'.WBLogo.'');
 
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 $stmt = $conn->prepare("UPDATE tbl_organization SET name = ?, email = ?, phone = ?, phone_alt = ?, city = ?, street = ?, country = ?, currency = ?, timezone = ?, logo = ?");
 $stmt->execute([$org, $email, $phone, $phone2, $city, $street, $country, $currency, $timezone, $destn_file]);

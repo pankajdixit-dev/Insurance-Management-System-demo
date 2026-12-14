@@ -8,8 +8,7 @@ if (isset($_GET['id'])) {
 $id = $_GET['id'];
 
 try {
-$conn = new PDO('mysql:host='.DBHost.';port='.DBPort.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass, get_pdo_options());
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = db_connect();
 
 $stmt = $conn->prepare("DELETE FROM tbl_users WHERE id = ?");
 $stmt->execute([$id]);
